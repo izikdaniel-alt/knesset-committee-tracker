@@ -1,5 +1,43 @@
 [
   {
+    "date": "30/11/2026 15:53",
+    "date_iso": "2026-11-30",
+    "relevant_sessions": [],
+    "total_scanned": 30,
+    "all_session_ids": [
+      2247834,
+      2247765,
+      2247829,
+      2247845,
+      2247855,
+      2247839,
+      2247727,
+      2247783,
+      2247731,
+      2247826,
+      2247830,
+      2247888,
+      2247792,
+      2247840,
+      2247711,
+      2247715,
+      2247841,
+      2247843,
+      2247847,
+      2247851,
+      2247724,
+      2247883,
+      2247831,
+      2247833,
+      2247838,
+      2247889,
+      2247848,
+      2247856,
+      2247884,
+      2247410
+    ]
+  },
+  {
     "date": "29/11/2026 14:05",
     "date_iso": "2026-11-29",
     "relevant_sessions": [],
@@ -349,26 +387,6 @@
         "datetime": "יום ראשון, 01/11/2026 10:30",
         "date_iso": "2026-11-01",
         "datetime_utc": "20261101T083000Z",
-        "link": "https://main.knesset.gov.il/Activity/committees/Pages/AllCommitteesAgenda.aspx?Tab=3&ItemID=2245496",
-        "category": "תחבורה",
-        "relevance": "Pending AI Analysis"
-      }
-    ],
-    "total_scanned": 1,
-    "all_session_ids": [
-      2245496
-    ]
-  },
-  {
-    "date": "31/10/2026 11:44",
-    "date_iso": "2026-10-31",
-    "relevant_sessions": [
-      {
-        "title": "הצעת הארכת תוקף ההכרזה על מצב מיוחד בעורף (מיום 29 באוקטובר 2026)",
-        "committee": "ועדת החוץ והביטחון",
-        "datetime": "יום שלישי, 03/11/2026 10:00",
-        "date_iso": "2026-11-03",
-        "datetime_utc": "20261103T080000Z",
         "link": "https://main.knesset.gov.il/Activity/committees/Pages/AllCommitteesAgenda.aspx?Tab=3&ItemID=2245496",
         "category": "תחבורה",
         "relevance": "Pending AI Analysis"
