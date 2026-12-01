@@ -1,5 +1,36 @@
 [
   {
+    "date": "01/12/2026 23:22",
+    "date_iso": "2026-12-01",
+    "relevant_sessions": [],
+    "total_scanned": 23,
+    "all_session_ids": [
+      2247826,
+      2247830,
+      2247792,
+      2247840,
+      2247711,
+      2247888,
+      2247715,
+      2247841,
+      2247843,
+      2247847,
+      2247851,
+      2247724,
+      2247948,
+      2247883,
+      2247889,
+      2247831,
+      2247833,
+      2247838,
+      2247928,
+      2247848,
+      2247856,
+      2247884,
+      2247410
+    ]
+  },
+  {
     "date": "30/11/2026 15:53",
     "date_iso": "2026-11-30",
     "relevant_sessions": [],
@@ -376,25 +407,5 @@
     "relevant_sessions": [],
     "total_scanned": 0,
     "all_session_ids": []
-  },
-  {
-    "date": "01/11/2026 12:35",
-    "date_iso": "2026-11-01",
-    "relevant_sessions": [
-      {
-        "title": "הצעת הארכת תוקף ההכרזה על מצב מיוחד בעורף (מיום 29 באוקטובר 2026)",
-        "committee": "ועדת החוץ והביטחון",
-        "datetime": "יום ראשון, 01/11/2026 10:30",
-        "date_iso": "2026-11-01",
-        "datetime_utc": "20261101T083000Z",
-        "link": "https://main.knesset.gov.il/Activity/committees/Pages/AllCommitteesAgenda.aspx?Tab=3&ItemID=2245496",
-        "category": "תחבורה",
-        "relevance": "Pending AI Analysis"
-      }
-    ],
-    "total_scanned": 1,
-    "all_session_ids": [
-      2245496
-    ]
   }
 ]
