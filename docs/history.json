@@ -1,5 +1,22 @@
 [
   {
+    "date": "04/12/2026 06:28",
+    "date_iso": "2026-12-04",
+    "relevant_sessions": [],
+    "total_scanned": 9,
+    "all_session_ids": [
+      2248009,
+      2248014,
+      2247991,
+      2248015,
+      2247992,
+      2247963,
+      2247884,
+      2247982,
+      2247410
+    ]
+  },
+  {
     "date": "03/12/2026 04:32",
     "date_iso": "2026-12-03",
     "relevant_sessions": [],
@@ -383,26 +400,6 @@
   {
     "date": "04/11/2026 13:03",
     "date_iso": "2026-11-04",
-    "relevant_sessions": [
-      {
-        "title": "ישיבת ועדה",
-        "committee": "הוועדה המשותפת של ועדת החוץ והביטחון וועדת הכספים לתקציב הביטחון",
-        "datetime": "יום רביעי, 04/11/2026 09:15",
-        "date_iso": "2026-11-04",
-        "datetime_utc": "20261104T071500Z",
-        "link": "https://main.knesset.gov.il/Activity/committees/Pages/AllCommitteesAgenda.aspx?Tab=3&ItemID=2245504",
-        "category": "תחבורה",
-        "relevance": "Pending AI Analysis"
-      }
-    ],
-    "total_scanned": 1,
-    "all_session_ids": [
-      2245504
-    ]
-  },
-  {
-    "date": "03/11/2026 12:58",
-    "date_iso": "2026-11-03",
     "relevant_sessions": [
       {
         "title": "ישיבת ועדה",
