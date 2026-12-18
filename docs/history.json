@@ -1,5 +1,19 @@
 [
   {
+    "date": "18/12/2026 11:46",
+    "date_iso": "2026-12-18",
+    "relevant_sessions": [],
+    "total_scanned": 6,
+    "all_session_ids": [
+      2248337,
+      2248338,
+      2248332,
+      2248339,
+      2248340,
+      2248346
+    ]
+  },
+  {
     "date": "17/12/2026 11:59",
     "date_iso": "2026-12-17",
     "relevant_sessions": [],
@@ -467,13 +481,6 @@
   {
     "date": "17/11/2026 13:59",
     "date_iso": "2026-11-17",
-    "relevant_sessions": [],
-    "total_scanned": 0,
-    "all_session_ids": []
-  },
-  {
-    "date": "16/11/2026 13:35",
-    "date_iso": "2026-11-16",
     "relevant_sessions": [],
     "total_scanned": 0,
     "all_session_ids": []
