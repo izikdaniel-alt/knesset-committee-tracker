@@ -1,5 +1,31 @@
 [
   {
+    "date": "24/12/2026 12:34",
+    "date_iso": "2026-12-24",
+    "relevant_sessions": [
+      {
+        "title": "עוצרים את הקטל בדרכים - הצעדים הדרושים למימוש תכנית לאומית מצילת חיים",
+        "committee": "ועדת הכלכלה",
+        "datetime": "30/12/2026 09:30",
+        "link": "https://main.knesset.gov.il/Activity/committees/Pages/AllCommitteesAgenda.aspx?Tab=3&ItemID=2248609",
+        "category": "תחבורה",
+        "relevance": "הדיון עוסק בבטיחות בדרכים, במניעת תאונות דרכים וביישום תוכנית לאומית לתחבורה בטוחה."
+      }
+    ],
+    "total_scanned": 9,
+    "all_session_ids": [
+      2248346,
+      2248548,
+      2248617,
+      2248630,
+      2248636,
+      2248638,
+      2248606,
+      2248609,
+      2248632
+    ]
+  },
+  {
     "date": "23/12/2026 12:18",
     "date_iso": "2026-12-23",
     "relevant_sessions": [],
@@ -507,13 +533,6 @@
   {
     "date": "23/11/2026 15:01",
     "date_iso": "2026-11-23",
-    "relevant_sessions": [],
-    "total_scanned": 0,
-    "all_session_ids": []
-  },
-  {
-    "date": "22/11/2026 13:35",
-    "date_iso": "2026-11-22",
     "relevant_sessions": [],
     "total_scanned": 0,
     "all_session_ids": []
