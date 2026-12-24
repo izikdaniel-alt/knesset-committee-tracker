@@ -40,6 +40,6 @@ Everything lives in `knesset_monitor.py` as four sequential steps:
 
 ## Deployment
 
-- GitHub Actions workflow (`.github/workflows/monitor.yml`) runs every Sunday and Wednesday at 05:00 UTC (07:00 Israel time), commits the updated `docs/index.html`, and pushes.
+- GitHub Actions workflow (`.github/workflows/update.yml`) wakes every 30 minutes because GitHub starts scheduled runs hours late. The first run after 08:00 Israel time does the daily update and records the date in `.github/last_daily_run`; later runs that day exit early. No email is sent on Shabbat or Israeli public holidays (the dashboard still updates). Manual runs update the dashboard only.
 - The dashboard is served via GitHub Pages from the `docs/` folder on the `main` branch.
 - GitHub Secrets mirror the `.env` variables (use `GEMINI_API_KEY` as the secret name, not `ANTHROPIC_API_KEY`).

@@ -2,12 +2,19 @@ name: Update Knesset Dashboard
 
 on:
   schedule:
-    # 03:20 UTC = 06:20 Israel time (UTC+3 summer) / 05:20 Israel time (UTC+2 winter)
-    - cron: "20 3 * * *"
+    # GitHub starts scheduled runs hours late, so a single morning cron is not
+    # reliable. Check every 30 minutes; the gate step lets only the first run
+    # after 08:00 Israel time through, once per day.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Never run two at once, so the same day's email cannot be sent twice
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -18,17 +25,36 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main  # latest state, not the commit from when the run was queued
+
+      - name: Decide whether to run
+        id: gate
+        run: |
+          TODAY=$(TZ=Asia/Jerusalem date +%F)
+          HOUR=$(TZ=Asia/Jerusalem date +%H)
+          LAST=$(cat .github/last_daily_run 2>/dev/null || true)
+          echo "Israel time: $TODAY hour $HOUR | last daily run: $LAST"
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif [ "$HOUR" -ge 8 ] && [ "$LAST" != "$TODAY" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Python 3.11
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install dependencies
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Run monitor (scheduled — with email)
-        if: github.event_name == 'schedule'
+        if: steps.gate.outputs.run == 'true' && github.event_name == 'schedule'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -46,10 +72,16 @@ jobs:
           SCRAPER_API_KEY: ${{ secrets.SCRAPER_API_KEY }}
         run: python knesset_monitor.py
 
+      - name: Mark today's run as done
+        if: steps.gate.outputs.run == 'true' && github.event_name == 'schedule'
+        run: echo "${{ steps.gate.outputs.today }}" > .github/last_daily_run
+
       - name: Commit and push updated dashboard
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add docs/index.html docs/history.json
+          git add docs/index.html docs/history.json .github/last_daily_run
           git diff --staged --quiet || git commit -m "update dashboard $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase origin main
           git push

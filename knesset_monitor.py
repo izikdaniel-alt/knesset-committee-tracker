@@ -13,7 +13,7 @@ import re
 import smtplib
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote as url_quote
 from zoneinfo import ZoneInfo
 from email.mime.multipart import MIMEMultipart
@@ -21,6 +21,7 @@ from email.mime.text import MIMEText
 from pathlib import Path
 
 from google import genai
+import holidays
 import requests
 from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
@@ -1428,6 +1429,13 @@ def generate_email_html(results: dict, generated_at: datetime) -> str:
 # 5. Send email
 # ---------------------------------------------------------------------------
 
+def rest_day_name(day: date) -> str | None:
+    """Return the name of the rest day (Shabbat or Israeli public holiday), or None on other days."""
+    if day.weekday() == 5:
+        return "שבת"
+    return holidays.Israel().get(day)
+
+
 def send_email(results: dict, generated_at: datetime) -> None:
     if not all([GMAIL_USER, GMAIL_APP_PASS, RECIPIENT_EMAIL]):
         log.warning("Email credentials not set — skipping email.")
@@ -1514,7 +1522,11 @@ def main() -> None:
         log.info("New sessions this run: %d", len(new_ids))
         history = save_history(history, results, sessions, generated_at)
         write_dashboard(results, sessions, history, generated_at, new_ids)
-        send_email(results, generated_at)
+        rest_day = rest_day_name(generated_at.date())
+        if rest_day:
+            log.info("Rest day (%s) — skipping email.", rest_day)
+        else:
+            send_email(results, generated_at)
         log.info("Done.")
 
 
